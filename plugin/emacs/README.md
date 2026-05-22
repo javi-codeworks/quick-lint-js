@@ -87,17 +87,18 @@ Usage example in your [Emacs initialization] file.
   (unless (bound-and-true-p flycheck-mode)
     (flycheck-mode))
 
-  ;; Use quick-lint-js by default when in 'js-mode`
+  ;; Use quick-lint-js by default when in `js-mode' or `typescript-mode'
   (flycheck-select-checker 'javascript-quicklintjs)
 
   ;; Remove any delay after a change in buffer to run checkers.
   ;; The default is 0.5 (500ms)
   (setq-local flycheck-idle-change-delay 0)
 
-  ;; Run quick-lint-js program when the buffer is changed and when 'js-mode` is
-  ;; loaded
+  ;; Run quick-lint-js program when the buffer is changed and when `js-mode' or
+  ;; `typescript-mode' is loaded
   (setq-local flycheck-check-syntax-automatically '(mode-enabled idle-change new-line)))
 (add-hook 'js-mode-hook #'my-flycheck-quicklintjs-setup)
+(add-hook 'typescript-mode-hook #'my-flycheck-quicklintjs-setup)
 ```
 
 </details>

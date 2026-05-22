@@ -172,6 +172,10 @@ foobar\")((16 . 22) 2 \"E0057\" \"use of undeclared variable: foobar\")(\
   (ert-deftest quicklintjs-is-in-flycheck-checkers ()
     (should (member 'javascript-quicklintjs flycheck-checkers)))
 
+  (ert-deftest quicklintjs-flycheck-supports-typescript-mode ()
+    (should (member 'typescript-mode
+                    (flycheck-checker-get 'javascript-quicklintjs 'modes))))
+
   (flycheck-ert-def-checker-test
    javascript-quicklintjs javascript error-file-checks
    (let ((flycheck-checker 'javascript-quicklintjs)
